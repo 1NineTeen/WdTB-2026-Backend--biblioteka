@@ -81,4 +81,8 @@ public class Book {
     public UserAccount getAddedBy() {
         return addedBy;
     }
+
+    public void setAvailable(Boolean available) {
+        this.available = available;
+    }
 }
