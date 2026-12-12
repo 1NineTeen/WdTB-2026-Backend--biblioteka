@@ -37,4 +37,14 @@ public class LoanController {
             @Valid @RequestBody NewLoanRequestDTO request) {
         return service.create(request);
     }
+    @GetMapping("/{id}")
+    public LoanDetailsDTO byId(@PathVariable Long id) {
+        return service.byId(id);
+    }
+
+    @PatchMapping("/{id}/return")
+    public LoanResponseDTO returnLoan(
+            @PathVariable Long id) {
+        return service.returnLoan(id);
+    }
 }
