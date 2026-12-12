@@ -98,4 +98,9 @@ public class Loan {
     public Set<Book> getBooks() {
         return books;
     }
+
+    public void markReturned(LocalDate returnDate) {
+        this.returnDate = returnDate;
+        this.status = LoanStatus.RETURNED;
+    }
 }

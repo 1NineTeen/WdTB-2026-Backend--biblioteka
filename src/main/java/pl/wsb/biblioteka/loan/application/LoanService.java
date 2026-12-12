@@ -89,4 +89,32 @@ public class LoanService {
 
         return LoanResponseDTO.from(loans.save(loan));
     }
+    private Loan find(Long id) {
+        return loans.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Nie znaleziono wypozyczenia: " + id));
+    }
+
+    public LoanDetailsDTO byId(Long id) {
+        return LoanDetailsDTO.from(find(id));
+    }
+
+    @Transactional
+    public LoanResponseDTO returnLoan(Long id) {
+
+        Loan loan = find(id);
+
+        if (loan.getStatus() == LoanStatus.RETURNED) {
+            throw new LoanConflictException(
+                    "Wypozyczenie zostalo juz zwrocone");
+        }
+
+        loan.markReturned(LocalDate.now());
+
+        for (Book book : loan.getBooks()) {
+            book.setAvailable(true);
+        }
+
+        return LoanResponseDTO.from(loans.save(loan));
+    }
 }

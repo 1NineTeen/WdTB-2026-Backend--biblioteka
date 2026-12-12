@@ -1,0 +1,63 @@
+### Lista wypozyczen
+GET http://localhost:8080/api/loans
+
+### Szczegoly wypozyczenia
+GET http://localhost:8080/api/loans/1
+
+### Nieistniejace wypozyczenie
+GET http://localhost:8080/api/loans/99999
+
+### Raport P3
+GET http://localhost:8080/api/books/report
+
+### Aktywne wypozyczenia
+GET http://localhost:8080/api/loans/search?status=ACTIVE
+
+### Zalegle wypozyczenia
+GET http://localhost:8080/api/loans/search?status=OVERDUE
+
+### Dodawanie wypozyczenia
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "readerId": 1,
+  "bookIds": [1],
+  "dueDate": "2027-01-15"
+}
+
+### Ponowne wypozyczenie tej samej ksiazki
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "readerId": 1,
+  "bookIds": [1],
+  "dueDate": "2027-01-15"
+}
+
+### Niepoprawne dane
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{}
+
+### Nieaktywny czytelnik
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "readerId": 3,
+  "bookIds": [1],
+  "dueDate": "2027-01-15"
+}
+
+### Zwrot wypozyczenia
+PATCH http://localhost:8080/api/loans/2/return
+
+### Ponowny zwrot
+PATCH http://localhost:8080/api/loans/2/return
+
+### Zwrot nieistniejacego wypozyczenia
+PATCH http://localhost:8080/api/loans/99999/return
+
