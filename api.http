@@ -60,3 +60,4 @@ PATCH http://localhost:8080/api/loans/2/return
 
 ### Zwrot nieistniejacego wypozyczenia
 PATCH http://localhost:8080/api/loans/99999/return
+
